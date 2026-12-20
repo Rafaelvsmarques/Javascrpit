@@ -7,10 +7,21 @@ function contar() {
     if (ini.value.length == 0 || fim.value.length == 0 || passo.value.length == 0) {
         window.alert('[ERRO] Faltam dados!')
     } else {
-        res.innerHTML ='Contando:<br>'
         let i = Number(ini.value)
         let f = Number(fim.value)
         let p = Number(passo.value)
+
+        if (![i, f, p].every(Number.isSafeInteger) || p <= 0) {
+            window.alert('Informe números inteiros e um passo maior que zero.')
+            return
+        }
+        // Evita travar a página com uma contagem muito longa.
+        if (Math.floor(Math.abs(f - i) / p) + 1 > 10000) {
+            window.alert('Escolha um intervalo menor ou aumente o passo.')
+            return
+        }
+
+        res.innerHTML ='Contando:<br>'
         
         if (i < f) {
             for (let c = i; c <= f; c += p) {

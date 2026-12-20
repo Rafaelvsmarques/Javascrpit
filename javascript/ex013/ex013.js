@@ -20,5 +20,8 @@ switch(diaSem){
         break 
     case 5: 
          console.log('Sexta')
-         break           
+         break
+    case 6:
+         console.log('Sábado')
+         break
 }
